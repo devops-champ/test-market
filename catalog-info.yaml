@@ -1,0 +1,36 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: test-market
+  description: Sample service with CI/CD
+  annotations:
+    devlake.io/project-name: test-market
+    github.com/project-slug: devops-champ/test-market
+    backstage.io/techdocs-ref: dir:.
+    sonarqube.org/project-key: devops-champ_test-market
+    roadie-backstage-pull-requests/default-filter: "is:open is:pr"
+    platform.io/argocd-dev: test-market-dev
+    platform.io/argocd-qa: test-market-qa
+    platform.io/argocd-prod: test-market-prod
+    grafana/log-namespace: test-market-dev
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/platform-team
+  dependsOn:
+    - resource:default/orders-db
+    - resource:default/kafka-cluster
+  platform:
+    AppId: ORDER-1223435
+    ApprovedJiraId: CORE-3
+    BusinessUnit: Marketing
+    SupportTeam: DEVOPS
+    CloudBudgetTicket: CR-123
+  infrastructure:
+    environments:
+      - name: dev
+        projectId: devops-champ
+      - name: qa
+        projectId: devops-champ
+      - name: prod  
+        projectId: devops-champ
